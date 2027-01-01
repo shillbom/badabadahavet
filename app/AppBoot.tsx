@@ -174,7 +174,10 @@ export default function AppBoot({ children }: { children: React.ReactNode }) {
       <CelebrationOverlay />
       {!booting && !googleOnboarding ? <SinceLastVisit /> : null}
       {!booting && !googleOnboarding ? <ConsentBanner /> : null}
-      {!booting && !googleOnboarding ? <InstallHint /> : null}
+      {/* Not over the full-screen recap story: it would cover its controls. */}
+      {!booting && !googleOnboarding && !pathname.startsWith("/recap") ? (
+        <InstallHint />
+      ) : null}
       {onboardingTakeover ? <LoginPage /> : children}
       {/* BootSplash is pure CSS + a tiny signal, so it stays off the
           critical path, and it animates itself out once boot is ready. */}

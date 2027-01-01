@@ -52,6 +52,7 @@ import {
   type Border,
 } from "@/lib/borders";
 import { sumScores } from "@/lib/scoring";
+import { defaultRecapYear } from "@/lib/recap";
 import type { MyStats } from "@/lib/stats";
 import { formatDate, cn } from "@/lib/utils";
 import { monthShort, useT } from "@/lib/i18n";
@@ -86,6 +87,7 @@ export default function ProfilePage() {
   const t = useT();
   const myStats = useStore((s) => s.myStats);
   const unlockedAchievements = useStore((s) => s.unlockedAchievements);
+  const mySessions = useStore((s) => s.mySessions);
 
   const isRealAdmin = useIsRealAdmin();
   const adminMode = useAdminMode((s) => s.adminMode);
@@ -174,7 +176,9 @@ export default function ProfilePage() {
                 {t("map.recap.label")}
               </div>
               <div className="font-display text-sm font-bold text-wave-900">
-                {t("map.recap.cta", { year: new Date().getFullYear() })}
+                {t("map.recap.cta", {
+                  year: defaultRecapYear(mySessions.map((s) => s.date)),
+                })}
               </div>
             </div>
           </Link>

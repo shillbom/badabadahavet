@@ -48,6 +48,13 @@ export function formatDate(d: Date | number) {
   }).format(d);
 }
 
+/** "12 juli" / "12 July" — a date within a known year (the recap). */
+export function formatDayMonth(d: Date | number) {
+  return cachedFormatter("daymonth", { month: "long", day: "numeric" }).format(
+    d,
+  );
+}
+
 export function formatDateTime(d: Date | number) {
   return cachedFormatter("datetime", {
     month: "short",
