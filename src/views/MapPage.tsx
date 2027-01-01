@@ -189,11 +189,13 @@ export default function MapPage() {
       )}
 
       {!isGuest ? (
-        <div className="grid grid-cols-3 gap-2 lg:mx-auto lg:w-full lg:max-w-2xl">
+        <div className="paper-stack grid grid-cols-3 gap-2 lg:mx-auto lg:w-full lg:max-w-2xl">
           <Stat
             to="/history"
             size="lg"
             animate
+            tone="sun"
+            circled={myStats.swimsLastWeek > 0}
             label={t("map.stat.points")}
             value={totalPoints}
             icon={<Trophy className="h-4 w-4" />}
@@ -207,6 +209,7 @@ export default function MapPage() {
             }
             size="lg"
             animate
+            tone="seaweed"
             label={t("map.stat.spots")}
             value={myStats.uniquePlaces}
             icon={<MapPin className="h-4 w-4" />}

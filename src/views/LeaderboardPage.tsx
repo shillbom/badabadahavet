@@ -42,6 +42,7 @@ import { useT, useLocale, localeBcp } from "@/lib/i18n";
 import { AnimatedNumber } from "@/components/AnimatedNumber";
 import MemberSwimsSheet from "@/components/MemberSwimsSheet";
 import { cn } from "@/lib/utils";
+import EmptyState from "@/components/ui/EmptyState";
 
 type Row = {
   uid: string;
@@ -153,7 +154,7 @@ export default function LeaderboardPage() {
   return (
     <div className="px-4 pt-2">
       <div className="mb-3 flex items-end justify-between gap-2">
-        <h2 className="font-display text-2xl font-black text-wave-900">
+        <h2 className="marker font-display text-2xl font-black text-wave-900">
           {t("leaderboard.title")}
         </h2>
         <div className="flex flex-none items-center gap-2">
@@ -255,9 +256,12 @@ export default function LeaderboardPage() {
               <m.li
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="rounded-2xl bg-white/60 p-6 text-center text-sm text-slate-500"
+                className="list-none"
               >
-                {t("leaderboard.empty")}
+                <EmptyState
+                  seed="leaderboard"
+                  message={t("leaderboard.empty")}
+                />
               </m.li>
             ) : null}
           </>

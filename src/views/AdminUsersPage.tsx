@@ -60,7 +60,7 @@ export default function AdminUsersPage() {
     <div className="px-4 pt-2">
       <div className="mb-4 flex items-center gap-2">
         <BackButton />
-        <h2 className="font-display text-2xl font-black text-wave-900">
+        <h2 className="marker font-display text-2xl font-black text-wave-900">
           {t("admin.users.title")}
         </h2>
       </div>
@@ -71,7 +71,7 @@ export default function AdminUsersPage() {
         </div>
       ) : (
         <>
-          <p className="mb-3 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+          <p className="section-label mb-3">
             {t("admin.users.count", { n: users.length })}
           </p>
 
@@ -161,7 +161,7 @@ export default function AdminUsersPage() {
           )}
 
           <div className="mt-8">
-            <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+            <h3 className="section-label mb-2 flex items-center gap-1.5">
               <ShieldAlert className="h-3.5 w-3.5" />
               {t("admin.users.banned_title")}
             </h3>

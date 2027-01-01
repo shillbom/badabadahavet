@@ -79,6 +79,24 @@
   --color-wave-800: #065684;
   --color-wave-900: #0b486d;
 
+  /* Swim-club palette — the warm half of a Swedish bathing jetty, so the app
+     isn't one pale blue. `ink` is the outline/shadow colour of the paper
+     cards, `paper` their fill. Each stat gets its own tone (see ui/Stat). */
+  --color-ink: #0c2f4a;
+  --color-paper: #fffcf4;
+  --color-sand-100: #fbf2e0;
+  --color-sand-200: #f4e3c1;
+  --color-sun-100: #fff3c9;
+  --color-sun-300: #ffd95c;
+  --color-sun-400: #ffc83d;
+  --color-sun-700: #9a6500;
+  --color-seaweed-100: #daf3e6;
+  --color-seaweed-500: #2a9d6f;
+  --color-seaweed-700: #17674a;
+  --color-buoy-100: #ffe2db;
+  --color-buoy-500: #f0503a;
+  --color-buoy-700: #b12a18;
+
   --animate-bob: bob 3s ease-in-out infinite;
   --animate-ripple: ripple 1.6s ease-out infinite;
   --animate-highlight: highlight 2.4s ease-out 1;
@@ -88,6 +106,31 @@
   --animate-disco-shift: disco-shift 6s linear infinite;
   --animate-laser-spin: laser-spin 4s linear infinite;
   --animate-fire-pulse: fire-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes scribble-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes marker-swipe {
+  from {
+    background-size: 0% 38%;
+  }
+  to {
+    background-size: 100% 38%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-label::after,
+  .marker {
+    animation: none;
+  }
 }
 
 @keyframes fire-pulse {
@@ -269,23 +312,83 @@
     background:
       radial-gradient(1200px 600px at 20% -10%, #b6e4ff 0%, transparent 60%),
       radial-gradient(900px 500px at 100% 10%, #def1ff 0%, transparent 55%),
-      linear-gradient(180deg, #eff9ff 0%, #ffffff 60%);
+      linear-gradient(180deg, #eff9ff 0%, #fffcf4 60%);
     background-attachment: fixed;
   }
 }
 
 @layer components {
+  /* "Paper card": solid fill, an ink outline and a hard, unblurred offset
+     shadow. (The class keeps its old name — it's used everywhere — but it
+     stopped being frosted glass on purpose: the blurred translucent card is
+     the most template-looking thing an app can wear.) */
   .glass {
-    @apply rounded-2xl border border-white/60 bg-white/70 shadow-[0_10px_30px_-12px_rgba(2,100,160,0.25)] backdrop-blur-md;
+    @apply rounded-2xl border-2 border-ink bg-paper shadow-[3px_3px_0_0_var(--color-ink)];
+  }
+  /* Interactive paper: lifts on hover, sinks into its shadow when pressed. */
+  .paper-press {
+    @apply transition-[translate,box-shadow] duration-100 hover:-translate-y-px hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_0_var(--color-ink)];
+  }
+  /* A row of cards laid down by hand: each one a touch off-square. */
+  .paper-stack > :nth-child(3n + 1) {
+    rotate: -0.7deg;
+  }
+  .paper-stack > :nth-child(3n + 2) {
+    rotate: 0.5deg;
+  }
+  .paper-stack > :nth-child(3n) {
+    rotate: -0.25deg;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1 text-xs font-medium text-wave-800 ring-1 ring-wave-200;
+    @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-paper px-2.5 py-1 text-xs font-medium text-ink;
   }
   .pill-tab {
-    @apply flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-slate-500 transition;
+    @apply flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 py-1.5 text-xs font-medium text-slate-500 transition;
   }
   .pill-tab[data-active="true"] {
-    @apply bg-white text-wave-700 shadow ring-1 ring-wave-200;
+    @apply border-ink bg-sun-100 font-semibold text-ink shadow-[2px_2px_0_0_var(--color-ink)];
+  }
+
+  /* Hand-lettered labels instead of tiny tracked-out capitals. */
+  .stat-label {
+    @apply font-display text-[15px] leading-none whitespace-nowrap text-ink/75;
+  }
+  /* Section heading with a wavy, hand-drawn underline that draws itself in. */
+  .section-label {
+    @apply relative w-fit pb-1.5 font-display text-lg leading-none text-ink;
+  }
+  .section-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 6px;
+    width: 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3' fill='none' stroke='%232bb8ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      repeat-x left center / 20px 6px;
+    animation: scribble-draw 0.6s ease-out both;
+  }
+  /* Page titles get a swipe of yellow highlighter behind the words. Only for
+     short, fixed titles: on a block that wraps, the swipe spans the widest
+     line under the last one. */
+  .marker {
+    width: fit-content;
+    max-width: 100%;
+    background-image: linear-gradient(
+      100deg,
+      transparent 0.5%,
+      var(--color-sun-300) 2%,
+      var(--color-sun-300) 96%,
+      transparent 99%
+    );
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 38%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
+    animation: marker-swipe 0.55s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
 

@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import type { PlacePin, ToswimEntry } from "@/lib/types";
+import EmptyState from "@/components/ui/EmptyState";
 
 type View = "todo" | "done";
 
@@ -96,7 +97,7 @@ export default function ToswimPage() {
     <div className="px-4 pt-2">
       <div className="mb-3 flex items-center gap-2">
         <ListChecks className="h-5 w-5 text-wave-700" />
-        <h2 className="font-display text-2xl font-black text-wave-900">
+        <h2 className="marker font-display text-2xl font-black text-wave-900">
           {t("toswim.title")}
         </h2>
       </div>
@@ -104,7 +105,7 @@ export default function ToswimPage() {
       <div className="glass mb-4 p-3">
         <label
           htmlFor="toswim-search"
-          className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-wave-700 uppercase"
+          className="stat-label mb-1.5 flex items-center gap-1.5"
         >
           <Search className="h-3 w-3" /> {t("toswim.search.label")}
         </label>
@@ -173,9 +174,12 @@ export default function ToswimPage() {
       />
 
       {visible.length === 0 ? (
-        <div className="rounded-2xl bg-white/60 p-8 text-center text-sm text-slate-500 ring-1 ring-slate-200/60">
-          {view === "todo" ? t("toswim.empty.todo") : t("toswim.empty.done")}
-        </div>
+        <EmptyState
+          seed={`toswim-${view}`}
+          message={
+            view === "todo" ? t("toswim.empty.todo") : t("toswim.empty.done")
+          }
+        />
       ) : (
         <ul className="mb-4 space-y-2">
           {visible.map((e, i) => (
