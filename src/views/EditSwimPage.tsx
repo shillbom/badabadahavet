@@ -23,6 +23,7 @@ import {
   swimYear,
 } from "@/lib/scoring";
 import { useLocale, useT } from "@/lib/i18n";
+import { goBack } from "@/lib/navHistory";
 
 /** The photo edit state: keep what's stored, remove it, or replace it. */
 type PhotoEdit =
@@ -175,7 +176,7 @@ export default function EditSwimPage() {
     else if (photoEdit.kind === "replace") edits.photoFile = photoEdit.file;
 
     if (Object.keys(edits).length === 0) {
-      router.back();
+      goBack(router, "/history");
       return;
     }
 
@@ -186,7 +187,7 @@ export default function EditSwimPage() {
       if (edits.note) await assertTextAllowed(edits.note);
       await updateSession(session, edits);
       toast.success(t("swim.edit.saved"));
-      router.back();
+      goBack(router, "/history");
     } catch (err) {
       if (err instanceof ImageProcessingError) {
         toast.error(
@@ -222,7 +223,7 @@ export default function EditSwimPage() {
     try {
       await removeSession(session.id);
       toast.success(t("swim.edit.deleted"));
-      router.back();
+      goBack(router, "/history");
     } catch {
       toast.error(t("swim.edit.delete_error"));
     }
