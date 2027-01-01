@@ -275,7 +275,9 @@ function StoryPlayer({
   // Portalled to <body>: the page column sits inside a transformed (animated)
   // ancestor, which would make `fixed` position relative to that column
   // instead of the viewport. Safe to touch `document` here — this route is
-  // behind RequireAuth, so it never renders on the server.
+  // behind RequireAuth, so it never renders on the server; the guard just
+  // keeps that true if the page is ever reused outside it.
+  if (typeof document === "undefined") return null;
   return createPortal(
     <div className="fixed inset-0 z-[1100] flex items-stretch justify-center bg-slate-950 sm:items-center sm:p-6">
       <div
@@ -336,7 +338,10 @@ function StoryPlayer({
         </div>
 
         {/* Slide stage — taps step, holds pause */}
+        {/* Pointer-only affordance: keyboard users get ←/→/space/Esc from the
+            window listener above, so this is presentational. */}
         <div
+          role="presentation"
           className="relative z-10 flex min-h-0 flex-1 touch-manipulation"
           onClick={onTap}
           onPointerDown={onPointerDown}
@@ -1024,8 +1029,8 @@ function ColdSlide({ recap }: { recap: YearRecap }) {
           </Kicker>
           <m.div
             className="mt-2 font-display text-[9rem] leading-none font-black text-white drop-shadow-[0_4px_0_rgba(49,46,129,0.35)]"
-            initial={{ scale: 2, opacity: 0, filter: "blur(12px)" }}
-            animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
+            initial={{ scale: 2, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
           >
             {formatTemp(cold.waterTemp)}
