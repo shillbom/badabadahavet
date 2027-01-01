@@ -1,3 +1,5 @@
+"use client";
+
 import { m } from "framer-motion";
 import { Lock } from "lucide-react";
 import { useAuth } from "@/auth/AuthContext";

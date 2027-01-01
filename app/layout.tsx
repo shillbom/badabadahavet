@@ -23,7 +23,11 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: "Badligan",
-  alternates: { canonical: "/" },
+  // No `alternates.canonical` (and no `openGraph.url`) here: metadata is
+  // inherited, so a canonical of "/" in the ROOT layout told Google that
+  // /about, /leaderboard and /privacy were duplicates of the home page and
+  // kept them out of the index. Each public page declares its own canonical
+  // (see src/lib/seo.ts); the authed routes are noindex.
   robots: { index: true, follow: true },
   formatDetection: {
     telephone: false,
@@ -48,7 +52,6 @@ export const metadata: Metadata = {
     siteName: "Badligan",
     title: SHARE_TITLE,
     description: SHARE_DESCRIPTION,
-    url: SITE,
     locale: "sv_SE",
     alternateLocale: ["en_GB"],
     images: [

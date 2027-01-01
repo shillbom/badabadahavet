@@ -12,6 +12,13 @@
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/exhaustive-deps": "warn",
 
+    // oxlint 1.9x ported these React Compiler checks into `correctness`. They
+    // flag long-standing, deliberate code (Date.now() for "today", the map's
+    // ref-fed cluster icons) — advisory until each site is reviewed.
+    "react/purity": "warn",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+
     "import/no-unassigned-import": "off",
     "eslint/no-underscore-dangle": "off",
     "eslint/no-await-in-loop": "off",
