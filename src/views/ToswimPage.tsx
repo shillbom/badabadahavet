@@ -194,6 +194,7 @@ export default function ToswimPage() {
                 {e.place ? (
                   <Link
                     href={`/spot/${e.place.id}`}
+                    data-ripple
                     className="flex flex-1 items-center gap-3 p-3"
                   >
                     <div

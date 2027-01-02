@@ -89,6 +89,26 @@ function SwimSplash({ data }: { data: Extract<Splash, { kind: "swim" }> }) {
       ))}
       <div className="relative flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-wave-300 to-wave-700 text-6xl shadow-2xl">
         💧
+        {/* Hand-lettered sound effect slapped on at an angle, comic-style:
+            "plask!" — or "brrr!" for a winter dip. */}
+        <m.span
+          aria-hidden
+          initial={{ scale: 0.2, opacity: 0, rotate: -30 }}
+          animate={{ scale: 1, opacity: 1, rotate: -12 }}
+          transition={{
+            type: "spring",
+            stiffness: 420,
+            damping: 14,
+            delay: 0.12,
+          }}
+          className="absolute -top-5 -right-12 font-display text-5xl leading-none whitespace-nowrap text-white [-webkit-text-stroke:6px_var(--color-ink)] [paint-order:stroke]"
+        >
+          {t(
+            data.isWinter
+              ? "celebration.swim.sfx_winter"
+              : "celebration.swim.sfx",
+          )}
+        </m.span>
       </div>
       <m.div
         initial={{ y: 8, opacity: 0 }}

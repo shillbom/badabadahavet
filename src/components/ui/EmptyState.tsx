@@ -5,7 +5,8 @@ import { m } from "framer-motion";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const QUIPS = 5;
+// Keep in step with the `empty.quip.N` keys in i18n.ts (both languages).
+const QUIPS = 10;
 
 /** Small stable string hash, so each empty state keeps its own quip. */
 function hash(s: string): number {

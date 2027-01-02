@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { isWinterMonth } from "./scoring";
 
 export type Locale = "sv" | "en";
 
@@ -150,6 +151,52 @@ const GREETINGS: Record<Locale, Record<TimeSlot, string[]>> = {
   },
 };
 
+// Cold-season greetings (Nov–Mar, the same months that score a winter dip):
+// the summer set talks about sunshine and cooling off, which reads wrong in a
+// Swedish January.
+const WINTER_GREETINGS: Record<Locale, Record<TimeSlot, string[]>> = {
+  sv: {
+    morning: [
+      "Isvak före frukost, {name}? 🧊",
+      "God morgon, {name}! Kallt ute, kallare i vattnet ❄️",
+      "Mörkt, kallt och perfekt för ett dopp, {name} 🌑",
+      "Vakna på riktigt, {name} — hoppa i! 🥶",
+    ],
+    midday: [
+      "Lunchdopp i isvaken, {name}? 🧊",
+      "Solen tittar fram, {name} — värmen gör det inte 🥶",
+      "Hej {name}! Vinterdopp ger två extra poäng ❄️",
+      "Kallbad och varmt kaffe, {name}? ☕",
+    ],
+    afternoon: [
+      "Bastu och ett dopp, {name}? 🔥",
+      "Kvällsdopp under stjärnorna, {name}? ✨",
+      "Avsluta dagen iskallt, {name} 🧊",
+      "Mörkret har fallit, {name} — vattnet finns kvar 🌙",
+    ],
+  },
+  en: {
+    morning: [
+      "Ice dip before breakfast, {name}? 🧊",
+      "Morning, {name}! Cold out, colder in ❄️",
+      "Dark, cold and perfect for a dip, {name} 🌑",
+      "Wake up properly, {name} — jump in! 🥶",
+    ],
+    midday: [
+      "Lunchtime ice dip, {name}? 🧊",
+      "The sun's out, {name} — the warmth isn't 🥶",
+      "Hey {name}! Winter dips earn two bonus points ❄️",
+      "Cold water, hot coffee, {name}? ☕",
+    ],
+    afternoon: [
+      "Sauna and a dip, {name}? 🔥",
+      "An evening dip under the stars, {name}? ✨",
+      "End the day ice-cold, {name} 🧊",
+      "It's dark already, {name} — the water's still there 🌙",
+    ],
+  },
+};
+
 type RecentSwimPeriod = "today" | "yesterday";
 
 const RECENT_SWIM_MESSAGES: Record<
@@ -195,11 +242,20 @@ const RECENT_SWIM_MESSAGES: Record<
  * Pass a stable `seed` (e.g. from useRef) so it doesn't re-randomise on every render.
  */
 export function getTimeGreeting(name: string, seed: number): string {
-  const locale = useLocale.getState().locale;
-  const slot = timeSlot(new Date().getHours());
-  const variants = GREETINGS[locale][slot];
-  const template = variants[seed % variants.length];
-  return template.replace("{name}", name);
+  return pickGreeting(useLocale.getState().locale, new Date(), name, seed);
+}
+
+/** Pure core of {@link getTimeGreeting}: time-of-day slot, winter set in the
+ *  cold months (Nov–Mar, as scored by isWinterMonth). */
+export function pickGreeting(
+  locale: Locale,
+  now: Date,
+  name: string,
+  seed: number,
+): string {
+  const set = isWinterMonth(now) ? WINTER_GREETINGS : GREETINGS;
+  const variants = set[locale][timeSlot(now.getHours())];
+  return variants[seed % variants.length].replace("{name}", name);
 }
 
 /** Returns a stable, friendly status for a swim logged today or yesterday. */
@@ -239,6 +295,11 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
     "empty.quip.2": "Valen har badat. Din tur.",
     "empty.quip.3": "Tomt i vattnet… än.",
     "empty.quip.4": "Blött är bäst.",
+    "empty.quip.5": "Bastu först, sen plask!",
+    "empty.quip.6": "Vattnet biter inte. Mycket.",
+    "empty.quip.7": "Simfötterna längtar.",
+    "empty.quip.8": "Även valar börjar någonstans.",
+    "empty.quip.9": "Ett dopp om dagen…",
     "common.loading": "Laddar…",
     "common.you": "du",
     "common.someone": "Någon",
@@ -992,6 +1053,8 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
     "celebration.swim.new_spot": "ny plats",
     "celebration.swim.winter": "vinter",
     "celebration.swim.points": "+{n} p",
+    "celebration.swim.sfx": "plask!",
+    "celebration.swim.sfx_winter": "brrr!",
     "celebration.streak.days": "{n} dagar i rad!",
     "celebration.streak.bubbly": "Nu bubblar det! 🫧",
     "celebration.streak.fire": "Du har galet bra flyt — fortsätt! 🔥",
@@ -1102,6 +1165,11 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
     "empty.quip.2": "The whale's been in. Your turn.",
     "empty.quip.3": "Nothing in the water… yet.",
     "empty.quip.4": "Wet is best.",
+    "empty.quip.5": "Sauna first, then splash!",
+    "empty.quip.6": "The water doesn't bite. Much.",
+    "empty.quip.7": "Your flippers are restless.",
+    "empty.quip.8": "Even whales start somewhere.",
+    "empty.quip.9": "A dip a day…",
     "common.loading": "Loading…",
     "common.you": "you",
     "common.someone": "Someone",
@@ -1852,6 +1920,8 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
     "celebration.swim.new_spot": "new spot",
     "celebration.swim.winter": "winter",
     "celebration.swim.points": "+{n} pts",
+    "celebration.swim.sfx": "splash!",
+    "celebration.swim.sfx_winter": "brrr!",
     "celebration.streak.days": "{n} days in a row!",
     "celebration.streak.bubbly": "Things are bubbling! 🫧",
     "celebration.streak.fire": "You're on fire — keep going! 🔥",

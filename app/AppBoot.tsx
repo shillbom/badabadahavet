@@ -15,6 +15,7 @@ import ConsentBanner from "@/components/ConsentBanner";
 import InstallHint from "@/components/InstallHint";
 import { notePathname } from "@/lib/navHistory";
 import { CelebrationOverlay } from "@/components/fx/Celebration";
+import TapRipples from "@/components/fx/TapRipples";
 import { celebrate } from "@/components/celebrationStore";
 import { BootSplash } from "@/components/Splash";
 import { setBootReady } from "@/lib/bootSignal";
@@ -178,6 +179,7 @@ export default function AppBoot({ children }: { children: React.ReactNode }) {
       <Toaster />
       <ConfirmDialog />
       <CelebrationOverlay />
+      <TapRipples />
       {!booting && !googleOnboarding ? <SinceLastVisit /> : null}
       {!booting && !googleOnboarding ? <ConsentBanner /> : null}
       {/* Not over the full-screen recap story: it would cover its controls. */}
