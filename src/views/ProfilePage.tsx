@@ -168,7 +168,7 @@ export default function ProfilePage() {
         <div className="mb-4 grid grid-cols-2 gap-2">
           <Link
             href="/recap"
-            className="glass flex items-center gap-2 bg-gradient-to-br from-amber-50 via-white to-wave-50 p-3"
+            className="glass paper-tint flex items-center gap-2 p-3 [--tint:var(--color-amber-100)]"
           >
             <Sparkles className="h-5 w-5 text-amber-500" />
             <div className="min-w-0 flex-1">
@@ -1005,7 +1005,7 @@ function Vibes({ stats }: { stats: MyStats }) {
       {stats.onThisDay ? (
         <Link
           href={`/spot/${stats.onThisDay.placeId}`}
-          className="glass flex items-start gap-3 bg-gradient-to-br from-wave-50 to-white p-3"
+          className="glass paper-tint flex items-start gap-3 p-3 [--tint:var(--color-wave-100)]"
         >
           <span className="text-2xl">🗓️</span>
           <div className="min-w-0 flex-1">
