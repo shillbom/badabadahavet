@@ -808,21 +808,21 @@ function podiumStyle(rank: number): {
       medalClass:
         "bg-gradient-to-br from-amber-300 to-amber-500 text-white shadow-md shadow-amber-500/30",
       cardClass:
-        "bg-gradient-to-r from-amber-50 via-white to-white ring-1 ring-amber-200",
+        "paper-tint ring-1 ring-amber-200 [--tint:var(--color-amber-100)]",
     };
   if (rank === 1)
     return {
       medal: null,
       medalClass:
         "bg-gradient-to-br from-slate-200 to-slate-400 text-white shadow",
-      cardClass: "bg-gradient-to-r from-slate-50 via-white to-white",
+      cardClass: "paper-tint [--tint:var(--color-slate-200)]",
     };
   if (rank === 2)
     return {
       medal: null,
       medalClass:
         "bg-gradient-to-br from-orange-300 to-orange-500 text-white shadow",
-      cardClass: "bg-gradient-to-r from-orange-50 via-white to-white",
+      cardClass: "paper-tint [--tint:var(--color-orange-100)]",
     };
   return {
     medal: null,

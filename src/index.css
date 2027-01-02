@@ -486,6 +486,18 @@
     background-image: var(--grain);
     background-size: 180px 180px;
   }
+  /* A wash of colour across a paper card (set --tint), fading out to plain
+     paper. Layered over the grain with its own size: a bare bg-gradient-*
+     utility on a .glass card replaces the grain and inherits its 180px tile
+     size, so the gradient repeats in visible bands. */
+  .paper-tint {
+    background-image:
+      linear-gradient(100deg, var(--tint) 0%, transparent 70%), var(--grain);
+    background-size:
+      100% 100%,
+      180px 180px;
+    background-repeat: no-repeat, repeat;
+  }
   /* Interactive paper: lifts on hover, sinks into its shadow when pressed. */
   .paper-press {
     @apply transition-[translate,box-shadow] duration-100 hover:-translate-y-px hover:shadow-[3px_4px_0_0_rgb(12_47_74/0.14)] active:translate-y-[2px] active:shadow-[1px_1px_0_0_rgb(12_47_74/0.1)];
