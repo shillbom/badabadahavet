@@ -8,7 +8,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      "h-11 w-full rounded-xl border-2 border-ink/15 bg-paper px-3.5 text-sm",
+      "h-11 w-full rounded-xl border border-ink/20 bg-paper px-3.5 text-sm",
       "placeholder:text-slate-400",
       "focus:border-ink focus:ring-2 focus:ring-sun-300 focus:outline-none",
       "disabled:cursor-not-allowed disabled:opacity-60",
@@ -26,7 +26,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "w-full rounded-xl border-2 border-ink/15 bg-paper px-3.5 py-2.5 text-sm",
+      "w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm",
       "placeholder:text-slate-400",
       "focus:border-ink focus:ring-2 focus:ring-sun-300 focus:outline-none",
       className,

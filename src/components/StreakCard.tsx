@@ -73,11 +73,11 @@ export default function StreakCard({ streak }: { streak: StreakInfo }) {
         }
         className={cn(
           "paper-press relative flex h-full flex-col items-start gap-1 overflow-hidden px-3 py-2.5",
-          tier === "plain" && "glass bg-buoy-100",
+          tier === "plain" && "glass bg-buoy-50",
           tier === "bubbly" &&
-            "rounded-2xl border-2 border-ink bg-gradient-to-br from-wave-400 to-wave-600 shadow-[3px_3px_0_0_var(--color-ink)]",
+            "rounded-2xl border border-ink/20 bg-gradient-to-br from-wave-400 to-wave-600 shadow-[2px_3px_0_0_rgb(12_47_74/0.12)]",
           tier === "fire" &&
-            "rounded-2xl border-2 border-ink shadow-[3px_3px_0_0_var(--color-ink)]",
+            "rounded-2xl border border-ink/20 shadow-[2px_3px_0_0_rgb(12_47_74/0.12)]",
           tier === "fire" &&
             level === 1 &&
             "bg-gradient-to-br from-amber-400 via-orange-500 to-red-500",
@@ -86,7 +86,7 @@ export default function StreakCard({ streak }: { streak: StreakInfo }) {
             level >= 2 &&
             "animate-disco-shift bg-[linear-gradient(115deg,#fbbf24,#f97316,#dc2626,#991b1b,#f97316,#fbbf24)] bg-[length:300%_300%]",
           tier === "disco" &&
-            "animate-disco-shift rounded-2xl border-2 border-ink bg-[linear-gradient(115deg,#ff0080,#7928ca,#00b4ff,#2af598,#ffd200,#ff0080)] bg-[length:400%_400%] shadow-[3px_3px_0_0_var(--color-ink)]",
+            "animate-disco-shift rounded-2xl border border-ink/20 bg-[linear-gradient(115deg,#ff0080,#7928ca,#00b4ff,#2af598,#ffd200,#ff0080)] bg-[length:400%_400%] shadow-[2px_3px_0_0_rgb(12_47_74/0.12)]",
         )}
       >
         {tier === "bubbly" ? <PixiLayer build={bubblesFx} /> : null}

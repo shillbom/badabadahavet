@@ -11,10 +11,10 @@ export type StatTone = "paper" | "sun" | "seaweed" | "buoy" | "wave";
 
 const TONES: Record<StatTone, { card: string; label: string }> = {
   paper: { card: "", label: "" },
-  sun: { card: "bg-sun-100", label: "text-sun-700" },
-  seaweed: { card: "bg-seaweed-100", label: "text-seaweed-700" },
-  buoy: { card: "bg-buoy-100", label: "text-buoy-700" },
-  wave: { card: "bg-wave-100", label: "text-wave-700" },
+  sun: { card: "bg-sun-50", label: "text-sun-700" },
+  seaweed: { card: "bg-seaweed-50", label: "text-seaweed-700" },
+  buoy: { card: "bg-buoy-50", label: "text-buoy-700" },
+  wave: { card: "bg-wave-50", label: "text-wave-700" },
 };
 
 /**

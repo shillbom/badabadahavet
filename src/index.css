@@ -86,13 +86,16 @@
   --color-paper: #fffcf4;
   --color-sand-100: #fbf2e0;
   --color-sand-200: #f4e3c1;
+  --color-sun-50: #fffaea;
   --color-sun-100: #fff3c9;
   --color-sun-300: #ffd95c;
   --color-sun-400: #ffc83d;
   --color-sun-700: #9a6500;
+  --color-seaweed-50: #eff9f3;
   --color-seaweed-100: #daf3e6;
   --color-seaweed-500: #2a9d6f;
   --color-seaweed-700: #17674a;
+  --color-buoy-50: #fff3f0;
   --color-buoy-100: #ffe2db;
   --color-buoy-500: #f0503a;
   --color-buoy-700: #b12a18;
@@ -310,6 +313,7 @@
     overscroll-behavior-y: none;
     @apply font-sans text-slate-900 antialiased;
     background:
+      var(--grain) 0 0 / 180px 180px,
       radial-gradient(1200px 600px at 20% -10%, #b6e4ff 0%, transparent 60%),
       radial-gradient(900px 500px at 100% 10%, #def1ff 0%, transparent 55%),
       linear-gradient(180deg, #eff9ff 0%, #fffcf4 60%);
@@ -317,36 +321,96 @@
   }
 }
 
+/* Paper grain: a tiny fractal-noise tile, tinted ink, at low alpha. The top
+   layer of the body background (see @layer base) and inside every paper
+   card. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.18 0 0 0 0 0.29 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A low water line along the bottom of scrolling screens (Layout), two
+   layers drifting at different speeds. Sits behind content and the nav. */
+.water-line {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6rem;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.water-line > span {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  animation: water-drift linear infinite;
+}
+.water-line > span:first-child {
+  background-size: 50% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C 50 30, 100 30, 150 44 S 250 62, 300 46 S 375 32, 400 46 V100 H0Z' fill='%23b6e4ff' fill-opacity='0.45'/%3E%3C/svg%3E");
+  animation-duration: 38s;
+}
+.water-line > span:last-child {
+  background-size: 50% 80%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 52 C 60 68, 110 68, 170 52 S 280 36, 330 50 S 380 62, 400 52 V100 H0Z' fill='%2376d0ff' fill-opacity='0.3'/%3E%3C/svg%3E");
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+/* With the bottom nav showing, ride just above it (its height: see Layout's
+   spacer) so the waves aren't hidden behind the bar. */
+.water-line--above-nav {
+  bottom: calc(max(env(safe-area-inset-bottom), 1.5rem) + 2rem);
+}
+@media (min-width: 768px) {
+  .water-line--above-nav {
+    bottom: 4rem;
+  }
+}
+@keyframes water-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-line > span {
+    animation: none;
+  }
+}
+
 @layer components {
-  /* "Paper card": solid fill, an ink outline and a hard, unblurred offset
-     shadow. (The class keeps its old name — it's used everywhere — but it
+  /* "Paper card": solid, grainy paper fill, a thin ink edge and a soft,
+     unblurred offset shadow — a sheet lying on the page, not a sticker. (The class keeps its old name — it's used everywhere — but it
      stopped being frosted glass on purpose: the blurred translucent card is
      the most template-looking thing an app can wear.) */
   .glass {
-    @apply rounded-2xl border-2 border-ink bg-paper shadow-[3px_3px_0_0_var(--color-ink)];
+    @apply rounded-2xl border border-ink/20 bg-paper shadow-[2px_3px_0_0_rgb(12_47_74/0.1)];
+    background-image: var(--grain);
+    background-size: 180px 180px;
   }
   /* Interactive paper: lifts on hover, sinks into its shadow when pressed. */
   .paper-press {
-    @apply transition-[translate,box-shadow] duration-100 hover:-translate-y-px hover:shadow-[4px_4px_0_0_var(--color-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_0_var(--color-ink)];
+    @apply transition-[translate,box-shadow] duration-100 hover:-translate-y-px hover:shadow-[3px_4px_0_0_rgb(12_47_74/0.14)] active:translate-y-[2px] active:shadow-[1px_1px_0_0_rgb(12_47_74/0.1)];
   }
-  /* A row of cards laid down by hand: each one a touch off-square. */
-  .paper-stack > :nth-child(3n + 1) {
-    rotate: -0.7deg;
+  /* A row of cards laid down by hand — only just off-square. */
+  .paper-stack > :nth-child(2n + 1) {
+    rotate: -0.3deg;
   }
-  .paper-stack > :nth-child(3n + 2) {
-    rotate: 0.5deg;
-  }
-  .paper-stack > :nth-child(3n) {
-    rotate: -0.25deg;
+  .paper-stack > :nth-child(2n) {
+    rotate: 0.25deg;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink bg-paper px-2.5 py-1 text-xs font-medium text-ink;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-paper px-2.5 py-1 text-xs font-medium text-ink;
   }
   .pill-tab {
     @apply flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 py-1.5 text-xs font-medium text-slate-500 transition;
   }
   .pill-tab[data-active="true"] {
-    @apply border-ink bg-sun-100 font-semibold text-ink shadow-[2px_2px_0_0_var(--color-ink)];
+    @apply border-ink/15 bg-paper font-semibold text-ink shadow-[1px_2px_0_0_rgb(12_47_74/0.1)];
   }
 
   /* Hand-lettered labels instead of tiny tracked-out capitals. */
@@ -377,8 +441,8 @@
     background-image: linear-gradient(
       100deg,
       transparent 0.5%,
-      var(--color-sun-300) 2%,
-      var(--color-sun-300) 96%,
+      rgb(255 217 92 / 0.55) 2%,
+      rgb(255 217 92 / 0.55) 96%,
       transparent 99%
     );
     background-repeat: no-repeat;

@@ -24,7 +24,7 @@ export default function BackButton({
       // on LogSessionPage that made "back" log the swim instead of leaving.
       type="button"
       onClick={onClick ?? (() => goBack(router, fallback))}
-      className="paper-press rounded-full border-2 border-ink bg-paper p-2 shadow-[2px_2px_0_0_var(--color-ink)]"
+      className="paper-press rounded-full border border-ink/20 bg-paper p-2 shadow-[1px_2px_0_0_rgb(12_47_74/0.12)]"
       aria-label={t("common.back")}
     >
       <ArrowLeft className="h-4 w-4" />

@@ -575,7 +575,7 @@ function SpotHeader({
         onClick={() =>
           variant === "sheet" ? onClose?.() : goBack(router, "/")
         }
-        className="paper-press rounded-full border-2 border-ink bg-paper p-2 shadow-[2px_2px_0_0_var(--color-ink)]"
+        className="paper-press rounded-full border border-ink/20 bg-paper p-2 shadow-[1px_2px_0_0_rgb(12_47_74/0.12)]"
         aria-label={variant === "sheet" ? t("common.close") : t("common.back")}
       >
         {variant === "sheet" ? (

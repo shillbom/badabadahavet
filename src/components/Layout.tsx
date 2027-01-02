@@ -87,9 +87,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <TopBar onNudge={() => setNudgeOpen(true)} />
       </div>
 
+      {!isMapPage ? (
+        <div
+          aria-hidden
+          className={cn("water-line", !hideNav && "water-line--above-nav")}
+        >
+          <span />
+          <span />
+        </div>
+      ) : null}
+
       <main
         className={cn(
-          "relative flex min-h-0 flex-1 flex-col overflow-x-hidden",
+          "relative z-[1] flex min-h-0 flex-1 flex-col overflow-x-hidden",
           isMapPage ? "overflow-hidden" : "overflow-y-auto",
         )}
       >
@@ -102,7 +112,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
-            "mx-auto w-full md:border-x md:border-white/60 md:bg-white/30 md:shadow-[0_0_40px_-10px_rgba(2,100,160,0.18)] md:backdrop-blur-sm",
+            "mx-auto w-full md:border-x md:border-ink/10",
             contentWidth,
             isMapPage
               ? "flex min-h-0 flex-1 flex-col"

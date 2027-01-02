@@ -109,7 +109,7 @@ export default function EmptyState({
         {/* Speech-bubble tail pointing up at the whale */}
         <span
           aria-hidden
-          className="absolute -top-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-t-2 border-l-2 border-ink bg-paper"
+          className="absolute -top-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-t border-l border-ink/20 bg-paper"
         />
         {message}
       </m.div>

@@ -6,7 +6,7 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon" | "icon-sm";
 // Solid buttons are "paper" too: an ink outline and a hard shadow they sink
 // into when pressed (see .paper-press in index.css for the card version).
 const PRESS =
-  "border-2 border-ink shadow-[0_3px_0_0_var(--color-ink)] active:translate-y-[3px] active:shadow-none disabled:translate-y-0 disabled:shadow-[0_3px_0_0_var(--color-ink)]";
+  "border border-ink/25 shadow-[0_2px_0_0_rgb(12_47_74/0.22)] active:translate-y-[2px] active:shadow-none disabled:translate-y-0 disabled:shadow-[0_2px_0_0_rgb(12_47_74/0.22)]";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: `bg-wave-500 text-white hover:bg-wave-400 ${PRESS}`,

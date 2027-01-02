@@ -70,7 +70,7 @@ export default function Scribble({
         d="M62 6 C 30 2, 4 12, 5 31 C 6 50, 40 57, 66 53 C 90 49, 98 33, 92 18 C 86 6, 60 1, 38 6"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.5"
+        strokeWidth="2"
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
         {...draw}
