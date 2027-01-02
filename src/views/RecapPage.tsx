@@ -26,6 +26,7 @@ import { ACHIEVEMENTS_BY_ID } from "@/lib/achievements";
 import { buildYearRecap, defaultRecapYear, type YearRecap } from "@/lib/recap";
 import { localeBcp, monthLong, monthShort, useT } from "@/lib/i18n";
 import type { SessionDoc } from "@/lib/types";
+import { goBack } from "@/lib/navHistory";
 import { cn, formatDayMonth } from "@/lib/utils";
 import Photo from "@/components/Photo";
 import { Button } from "@/components/ui/Button";
@@ -76,10 +77,7 @@ export default function RecapPage() {
     .toSorted((a, b) => a[1] - b[1])
     .map(([id]) => id);
 
-  const close = () => {
-    if (window.history.length > 1) router.back();
-    else router.push("/");
-  };
+  const close = () => goBack(router, "/profile");
 
   return (
     <Story

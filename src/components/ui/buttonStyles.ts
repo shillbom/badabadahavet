@@ -3,13 +3,16 @@ import { cn } from "@/lib/utils";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon" | "icon-sm";
 
+// Solid buttons are "paper" too: an ink outline and a hard shadow they sink
+// into when pressed (see .paper-press in index.css for the card version).
+const PRESS =
+  "border border-ink/25 shadow-[0_2px_0_0_rgb(12_47_74/0.22)] active:translate-y-[2px] active:shadow-none disabled:translate-y-0 disabled:shadow-[0_2px_0_0_rgb(12_47_74/0.22)]";
+
 const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    "bg-wave-600 text-white hover:bg-wave-700 active:bg-wave-800 shadow-sm shadow-wave-700/30",
-  secondary:
-    "bg-white text-wave-800 ring-1 ring-wave-200 hover:bg-wave-50 active:bg-wave-100",
+  primary: `bg-wave-500 text-white hover:bg-wave-400 ${PRESS}`,
+  secondary: `bg-paper text-ink hover:bg-sand-100 ${PRESS}`,
   ghost: "bg-transparent text-slate-700 hover:bg-slate-100",
-  danger: "bg-rose-600 text-white hover:bg-rose-700",
+  danger: `bg-buoy-500 text-white hover:bg-buoy-700 ${PRESS}`,
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -27,7 +30,7 @@ export function buttonClasses(
   className?: string,
 ): string {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,translate,box-shadow] duration-100",
     "focus-visible:ring-2 focus-visible:ring-wave-500 focus-visible:ring-offset-2 focus-visible:outline-none",
     "disabled:cursor-not-allowed disabled:opacity-60",
     variantStyles[variant],

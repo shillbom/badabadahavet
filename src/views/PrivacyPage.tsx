@@ -67,7 +67,7 @@ export default function PrivacyPage() {
     <div className="px-4 pt-2">
       <div className="mb-4 flex items-center gap-2">
         <BackButton />
-        <h2 className="font-display text-2xl font-black text-wave-900">
+        <h2 className="marker font-display text-2xl font-black text-wave-900">
           {t("privacy.title")}
         </h2>
       </div>
@@ -250,9 +250,7 @@ function Section({
 }) {
   return (
     <section className="mt-6">
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-wave-700 uppercase">
-        {title}
-      </h3>
+      <h3 className="section-label mb-2">{title}</h3>
       <div className="rounded-2xl bg-white/70 p-3 text-sm leading-relaxed text-slate-700 ring-1 ring-white/60">
         {children}
       </div>

@@ -15,6 +15,7 @@ import SwimPhoto from "@/components/SwimPhoto";
 import SwimListItem from "@/components/SwimListItem";
 import EditSwimButton from "@/components/EditSwimButton";
 import type { SessionDoc } from "@/lib/types";
+import EmptyState from "@/components/ui/EmptyState";
 
 function streakSessions(sessions: SessionDoc[]): SessionDoc[] {
   const start = computeStreak(sessions.map((s) => s.date)).currentStart;
@@ -139,7 +140,7 @@ export default function HistoryPage() {
   return (
     <div className="px-4 pt-2">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-2xl font-black text-wave-900">
+        <h2 className="marker font-display text-2xl font-black text-wave-900">
           {title}
         </h2>
         {view ? (
@@ -172,11 +173,14 @@ export default function HistoryPage() {
           ))}
         </ul>
       ) : filtered.length === 0 ? (
-        <p className="rounded-2xl bg-white/70 px-4 py-6 text-center text-sm text-slate-500 ring-1 ring-slate-200/60">
-          {view === "streak"
-            ? t("history.streak.empty")
-            : t("history.season.empty")}
-        </p>
+        <EmptyState
+          seed={`history-${view}`}
+          message={
+            view === "streak"
+              ? t("history.streak.empty")
+              : t("history.season.empty")
+          }
+        />
       ) : (
         <ul className="space-y-2">
           {filtered.map((s, i) => (

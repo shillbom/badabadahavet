@@ -105,7 +105,7 @@ export default function ProfilePage() {
     <div className="px-4 pt-2">
       <div className="mb-5 flex items-center gap-2">
         <BackButton />
-        <h2 className="font-display text-2xl font-black text-wave-900">
+        <h2 className="marker font-display text-2xl font-black text-wave-900">
           {t("profile.title")}
         </h2>
       </div>
@@ -172,9 +172,7 @@ export default function ProfilePage() {
           >
             <Sparkles className="h-5 w-5 text-amber-500" />
             <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-                {t("map.recap.label")}
-              </div>
+              <div className="stat-label">{t("map.recap.label")}</div>
               <div className="font-display text-sm font-bold text-wave-900">
                 {t("map.recap.cta", {
                   year: defaultRecapYear(mySessions.map((s) => s.date)),
@@ -188,9 +186,7 @@ export default function ProfilePage() {
           >
             <Award className="h-5 w-5 text-amber-500" />
             <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-                {t("map.achievements.label")}
-              </div>
+              <div className="stat-label">{t("map.achievements.label")}</div>
               <div className="font-display text-sm font-bold text-wave-900">
                 {t("map.achievements.count", {
                   n: unlockedAchievements.size,
@@ -207,9 +203,7 @@ export default function ProfilePage() {
       <Link href="/history" className="glass mb-4 flex items-center gap-2 p-3">
         <HistoryIcon className="h-5 w-5 text-wave-700" />
         <div className="min-w-0 flex-1">
-          <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-            {t("nav.history")}
-          </div>
+          <div className="stat-label">{t("nav.history")}</div>
           <div className="font-display text-sm font-bold text-wave-900">
             {t("profile.history_cta")}
           </div>
@@ -566,9 +560,7 @@ function ProfileSettings({
     <>
       {/* Home country */}
       <div className="mb-3 flex items-center justify-center gap-2">
-        <span className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-          {t("profile.home_country")}
-        </span>
+        <span className="stat-label">{t("profile.home_country")}</span>
         <select
           aria-label={t("profile.home_country")}
           value={homeCountry ?? ""}
@@ -590,9 +582,7 @@ function ProfileSettings({
 
       {/* Language */}
       <div className="mb-4 flex items-center justify-center gap-2">
-        <span className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-          {t("profile.language")}
-        </span>
+        <span className="stat-label">{t("profile.language")}</span>
         <div
           className="flex rounded-full bg-white/80 p-0.5 text-[11px] font-bold tracking-wide uppercase shadow-sm ring-1 ring-white/70"
           role="group"
@@ -621,9 +611,7 @@ function ProfileSettings({
 
       {hasPasswordProvider ? (
         <div className="mx-auto mb-4 w-full max-w-sm rounded-2xl border border-slate-200 bg-white/70 p-3 shadow-sm">
-          <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            {t("profile.password.title")}
-          </h3>
+          <h3 className="section-label mb-2">{t("profile.password.title")}</h3>
           <form onSubmit={submitPassword} className="space-y-2">
             <div className="relative">
               <Input
@@ -795,7 +783,7 @@ function DangerZone({
 
   return (
     <div className="mt-6 border-t border-rose-100 pt-4">
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-rose-500 uppercase">
+      <h3 className="section-label mb-2 text-buoy-700">
         {t("profile.danger.title")}
       </h3>
       {!confirmDelete ? (
@@ -862,9 +850,7 @@ function BorderPicker({
   const t = useT();
   return (
     <div className="mb-4">
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-        {t("border.picker.title")}
-      </h3>
+      <h3 className="section-label mb-2">{t("border.picker.title")}</h3>
       <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 py-2">
         {BORDERS.map((b) => {
           const earned = isBorderUnlocked(b, achievementCount, unlocked);
@@ -918,7 +904,7 @@ function MiniCard({
 }) {
   return (
     <div className="glass flex flex-col items-start gap-0.5 px-2.5 py-2">
-      <div className="flex items-center gap-1 text-[9px] font-semibold tracking-wide text-wave-700 uppercase">
+      <div className="stat-label flex items-center gap-1">
         {icon}
         <span className="truncate">{label}</span>
       </div>
@@ -954,9 +940,7 @@ function Vibes({ stats }: { stats: MyStats }) {
 
   return (
     <div className="space-y-2">
-      <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-        {t("vibes.title")}
-      </h3>
+      <h3 className="section-label">{t("vibes.title")}</h3>
 
       <div className="grid grid-cols-2 gap-2">
         <Stat
@@ -980,9 +964,7 @@ function Vibes({ stats }: { stats: MyStats }) {
         >
           <Star className="h-5 w-5 text-amber-500" />
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-              {t("vibes.fav_spot")}
-            </div>
+            <div className="stat-label">{t("vibes.fav_spot")}</div>
             <div className="truncate font-display text-base font-bold text-wave-900">
               {stats.favouriteSpot.name}
             </div>
@@ -997,9 +979,7 @@ function Vibes({ stats }: { stats: MyStats }) {
         <div className="glass flex items-center gap-3 p-3">
           <Compass className="h-5 w-5 text-wave-600" />
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-              {t("vibes.range")}
-            </div>
+            <div className="stat-label">{t("vibes.range")}</div>
             <div className="text-sm text-wave-900">
               {t("vibes.range.spans", { n: stats.range.km.toFixed(1) })}
             </div>
@@ -1011,9 +991,7 @@ function Vibes({ stats }: { stats: MyStats }) {
         <div className="glass flex items-center gap-3 p-3">
           <CalendarHeart className="h-5 w-5 text-rose-500" />
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
-              {t("vibes.best_month")}
-            </div>
+            <div className="stat-label">{t("vibes.best_month")}</div>
             <div className="text-sm text-wave-900">
               {t("vibes.best_month.value", {
                 month: monthShort(stats.bestMonth.month),
@@ -1031,9 +1009,7 @@ function Vibes({ stats }: { stats: MyStats }) {
         >
           <span className="text-2xl">🗓️</span>
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-semibold tracking-wide text-wave-700 uppercase">
-              {t("vibes.on_this_day")}
-            </div>
+            <div className="stat-label">{t("vibes.on_this_day")}</div>
             <div className="text-sm text-wave-900">
               {t("vibes.on_this_day.text", {
                 place: stats.onThisDay.placeName,

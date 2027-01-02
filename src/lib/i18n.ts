@@ -234,6 +234,11 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
   sv: {
     "app.name": "Badligan",
     "app.tagline": "Tävla med dina vänner om vem som badar mest.",
+    "empty.quip.0": "Plurret väntar!",
+    "empty.quip.1": "Kallt? Nej då – friskt!",
+    "empty.quip.2": "Valen har badat. Din tur.",
+    "empty.quip.3": "Tomt i vattnet… än.",
+    "empty.quip.4": "Blött är bäst.",
     "common.loading": "Laddar…",
     "common.you": "du",
     "common.someone": "Någon",
@@ -1092,6 +1097,11 @@ const MESSAGES: Record<Locale, Record<string, string>> = {
   en: {
     "app.name": "Badligan",
     "app.tagline": "A friendly swim-spot competition",
+    "empty.quip.0": "The water's waiting!",
+    "empty.quip.1": "Cold? Nah – refreshing!",
+    "empty.quip.2": "The whale's been in. Your turn.",
+    "empty.quip.3": "Nothing in the water… yet.",
+    "empty.quip.4": "Wet is best.",
     "common.loading": "Loading…",
     "common.you": "you",
     "common.someone": "Someone",

@@ -43,6 +43,7 @@ import { cn } from "@/lib/utils";
 import MemberSwimsSheet from "@/components/MemberSwimsSheet";
 import EmojiAvatar from "@/components/EmojiAvatar";
 import BottomSheet from "@/components/BottomSheet";
+import EmptyState from "@/components/ui/EmptyState";
 
 const GROUP_EMOJIS = [
   "👥",
@@ -433,7 +434,7 @@ export default function GroupsPage() {
 
   return (
     <div className="px-4 pt-2">
-      <h2 className="mb-3 font-display text-2xl font-black text-wave-900">
+      <h2 className="marker mb-3 font-display text-2xl font-black text-wave-900">
         {t("groups.title")}
       </h2>
 
@@ -469,17 +470,13 @@ export default function GroupsPage() {
       </m.form>
 
       <div className="mb-2 flex items-baseline justify-between">
-        <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-          {t("groups.your_groups")}
-        </h3>
+        <h3 className="section-label">{t("groups.your_groups")}</h3>
         <span className="text-[11px] text-slate-400">
           {t("groups.unlimited_hint")}
         </span>
       </div>
       {groups.length === 0 ? (
-        <div className="rounded-2xl bg-white/60 p-6 text-center text-sm text-slate-500">
-          {t("groups.empty")}
-        </div>
+        <EmptyState seed="groups" message={t("groups.empty")} />
       ) : (
         <ul className="mb-4 space-y-2">
           <AnimatePresence initial={false}>
@@ -799,9 +796,7 @@ function GroupDetailSheet({
                 <span>{rangeLabel}</span>
               </div>
             )}
-            <h4 className="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-              {t("groups.detail.members")}
-            </h4>
+            <h4 className="section-label mb-2">{t("groups.detail.members")}</h4>
             {loadingProfiles ? (
               <div className="flex h-20 items-center justify-center">
                 <div className="h-6 w-6 animate-spin rounded-full border-2 border-wave-600 border-r-transparent" />

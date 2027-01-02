@@ -13,6 +13,7 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import SinceLastVisit from "@/components/SinceLastVisit";
 import ConsentBanner from "@/components/ConsentBanner";
 import InstallHint from "@/components/InstallHint";
+import { notePathname } from "@/lib/navHistory";
 import { CelebrationOverlay } from "@/components/fx/Celebration";
 import { celebrate } from "@/components/celebrationStore";
 import { BootSplash } from "@/components/Splash";
@@ -58,6 +59,11 @@ export default function AppBoot({ children }: { children: React.ReactNode }) {
 
   // Boot auth listener + data subscriptions once for the lifetime of the app.
   useEffect(() => useStore.getState()._startListening(), []);
+
+  // Let back buttons know whether there's in-app history to pop.
+  useEffect(() => {
+    notePathname(pathname);
+  }, [pathname]);
 
   // Keep --app-height honest for the rest of the session. The first value is
   // written by an inline script in app/layout.tsx (before first paint); this

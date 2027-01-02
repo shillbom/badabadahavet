@@ -72,12 +72,12 @@ export default function StreakCard({ streak }: { streak: StreakInfo }) {
             : undefined
         }
         className={cn(
-          "relative flex h-full flex-col items-start gap-1 overflow-hidden px-3 py-2.5",
-          tier === "plain" && "glass",
+          "paper-press relative flex h-full flex-col items-start gap-1 overflow-hidden px-3 py-2.5",
+          tier === "plain" && "glass bg-buoy-50",
           tier === "bubbly" &&
-            "rounded-2xl border border-white/40 bg-gradient-to-br from-wave-400 to-wave-600 shadow-[0_10px_30px_-10px_rgba(1,158,234,0.6)]",
+            "rounded-2xl border border-ink/20 bg-gradient-to-br from-wave-400 to-wave-600 shadow-[2px_3px_0_0_rgb(12_47_74/0.12)]",
           tier === "fire" &&
-            "rounded-2xl border border-orange-200/60 shadow-[0_10px_30px_-8px_rgba(249,115,22,0.7)]",
+            "rounded-2xl border border-ink/20 shadow-[2px_3px_0_0_rgb(12_47_74/0.12)]",
           tier === "fire" &&
             level === 1 &&
             "bg-gradient-to-br from-amber-400 via-orange-500 to-red-500",
@@ -86,7 +86,7 @@ export default function StreakCard({ streak }: { streak: StreakInfo }) {
             level >= 2 &&
             "animate-disco-shift bg-[linear-gradient(115deg,#fbbf24,#f97316,#dc2626,#991b1b,#f97316,#fbbf24)] bg-[length:300%_300%]",
           tier === "disco" &&
-            "animate-disco-shift rounded-2xl border border-white/40 bg-[linear-gradient(115deg,#ff0080,#7928ca,#00b4ff,#2af598,#ffd200,#ff0080)] bg-[length:400%_400%] shadow-[0_10px_30px_-8px_rgba(121,40,202,0.7)]",
+            "animate-disco-shift rounded-2xl border border-ink/20 bg-[linear-gradient(115deg,#ff0080,#7928ca,#00b4ff,#2af598,#ffd200,#ff0080)] bg-[length:400%_400%] shadow-[2px_3px_0_0_rgb(12_47_74/0.12)]",
         )}
       >
         {tier === "bubbly" ? <PixiLayer build={bubblesFx} /> : null}
@@ -99,10 +99,10 @@ export default function StreakCard({ streak }: { streak: StreakInfo }) {
 
         <div
           className={cn(
-            "relative z-10 flex items-center gap-1 text-[10px] font-semibold tracking-wide uppercase",
+            "relative z-10 flex items-center gap-1 font-display text-[15px] leading-none whitespace-nowrap",
             lit
               ? "text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.35)]"
-              : "text-wave-700",
+              : "text-buoy-700",
           )}
         >
           {tier === "disco" ? (

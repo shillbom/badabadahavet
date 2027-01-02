@@ -43,7 +43,7 @@ export default function AchievementsPage() {
       <div className="mb-3 flex items-center gap-2">
         <BackButton />
         <div>
-          <h2 className="font-display text-2xl font-black text-wave-900">
+          <h2 className="marker font-display text-2xl font-black text-wave-900">
             {t("achievements.title")}
           </h2>
           <p className="text-xs text-slate-500">

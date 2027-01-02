@@ -72,6 +72,8 @@ import { Textarea } from "@/components/ui/Input";
 import Stat from "@/components/ui/Stat";
 import { toast } from "@/components/ui/toastStore";
 import { confirm, promptText } from "@/components/ui/confirmStore";
+import EmptyState from "@/components/ui/EmptyState";
+import { goBack } from "@/lib/navHistory";
 
 /**
  * What the server already knows about a spot when it renders the page (see
@@ -384,17 +386,20 @@ function SpotViewContent({
         onRemovePhoto={onAdminRemovePhoto}
       />
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="paper-stack mt-3 grid grid-cols-3 gap-2">
         <Stat
+          tone="wave"
           label={t("spot.stat.swims")}
           value={swimCountHint ?? stats.total}
         />
         <Stat
+          tone="sun"
           label={t("spot.stat.people")}
           value={stats.swimmerCount}
           icon={<Users className="h-3.5 w-3.5" />}
         />
         <Stat
+          tone="seaweed"
           label={t("spot.stat.winter")}
           value={stats.winterCount}
           icon={<Snowflake className="h-3.5 w-3.5" />}
@@ -436,9 +441,7 @@ function SpotViewContent({
         </div>
       ) : null}
 
-      <h3 className="mt-5 mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-        {t("spot.recent_dips")}
-      </h3>
+      <h3 className="section-label mt-5 mb-2">{t("spot.recent_dips")}</h3>
       <SpotRecentDips
         sessions={visibleSessions}
         sessionRefs={sessionRefs}
@@ -569,8 +572,10 @@ function SpotHeader({
     <div className="mb-3 flex items-center gap-2">
       <button
         type="button"
-        onClick={() => (variant === "sheet" ? onClose?.() : router.back())}
-        className="rounded-full bg-white/70 p-2 ring-1 ring-slate-200"
+        onClick={() =>
+          variant === "sheet" ? onClose?.() : goBack(router, "/")
+        }
+        className="paper-press rounded-full border border-ink/20 bg-paper p-2 shadow-[1px_2px_0_0_rgb(12_47_74/0.12)]"
         aria-label={variant === "sheet" ? t("common.close") : t("common.back")}
       >
         {variant === "sheet" ? (
@@ -580,7 +585,7 @@ function SpotHeader({
         )}
       </button>
       <div className="min-w-0 flex-1">
-        <h2 className="truncate font-display text-2xl font-black text-wave-900">
+        <h2 className="marker truncate font-display text-2xl font-black text-wave-900">
           {place.name}
         </h2>
         <div className="flex items-center gap-1 text-[11px] text-slate-500">
@@ -864,9 +869,7 @@ function SpotRecentDips({
         </SwimListItem>
       ))}
       {sessions.length === 0 ? (
-        <li className="rounded-2xl bg-white/60 p-6 text-center text-sm text-slate-500">
-          {t("spot.empty.all")}
-        </li>
+        <EmptyState as="li" seed="spot" message={t("spot.empty.all")} />
       ) : null}
     </ul>
   );

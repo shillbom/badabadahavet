@@ -26,8 +26,8 @@ export default function SegmentedControl<T extends string>({
     <div
       className={cn(
         size === "md"
-          ? "flex rounded-full bg-slate-100 p-1"
-          : "inline-flex rounded-full bg-slate-100 p-0.5 text-xs font-semibold",
+          ? "flex rounded-full bg-sand-100 p-1"
+          : "inline-flex rounded-full bg-sand-100 p-0.5 text-xs font-semibold",
         className,
       )}
     >
@@ -45,7 +45,7 @@ export default function SegmentedControl<T extends string>({
                   "flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors",
                   grow && "flex-1 justify-center",
                   value === o.value
-                    ? "bg-white text-wave-800 shadow-sm"
+                    ? "bg-paper text-ink shadow-sm ring-1 ring-ink/15"
                     : "text-slate-500 hover:text-slate-700",
                 )
           }

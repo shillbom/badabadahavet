@@ -190,8 +190,16 @@ export default function StreakPage() {
 
       {/* Quick stats. */}
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <Stat label={t("streak.stat.longest")} value={streak.longest} />
-        <Stat label={t("streak.stat.buoys_used")} value={streak.skipsUsed} />
+        <Stat
+          tone="buoy"
+          label={t("streak.stat.longest")}
+          value={streak.longest}
+        />
+        <Stat
+          tone="sun"
+          label={t("streak.stat.buoys_used")}
+          value={streak.skipsUsed}
+        />
       </div>
 
       <Calendar streak={streak} today={today} firstDay={firstDay} />
