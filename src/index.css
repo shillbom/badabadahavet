@@ -406,13 +406,6 @@
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-paper px-2.5 py-1 text-xs font-medium text-ink;
   }
-  .pill-tab {
-    @apply flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-transparent px-3 py-1.5 text-xs font-medium text-slate-500 transition;
-  }
-  .pill-tab[data-active="true"] {
-    @apply border-ink/15 bg-paper font-semibold text-ink shadow-[1px_2px_0_0_rgb(12_47_74/0.1)];
-  }
-
   /* Hand-lettered labels instead of tiny tracked-out capitals. */
   .stat-label {
     @apply font-display text-[15px] leading-none whitespace-nowrap text-ink/75;
