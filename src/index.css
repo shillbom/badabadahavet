@@ -213,6 +213,43 @@
   }
 }
 
+/* Tap ripples (fx/TapRipples.tsx): a soft ring of the element's own text
+   colour spreading from the tap point, clipped to its rounded corners. */
+.tap-ripple-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tap-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 18%,
+    currentColor 44%,
+    transparent 71%
+  );
+  opacity: 0;
+  animation: tap-ripple 0.6s ease-out;
+}
+
+@keyframes tap-ripple {
+  0% {
+    transform: scale(0.05);
+    opacity: 0.5;
+  }
+  45% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
 @keyframes highlight {
   0% {
     box-shadow: 0 0 0 0 rgba(2, 158, 234, 0);

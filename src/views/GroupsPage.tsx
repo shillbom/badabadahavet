@@ -1179,7 +1179,10 @@ function MemberRow({
   };
   const last = recency(s.lastSwim, t);
   return (
-    <li className="flex cursor-pointer items-center gap-3 rounded-2xl bg-white/70 px-3 py-2.5 ring-1 ring-white/60 transition hover:bg-white/90 active:scale-[0.99]">
+    <li
+      data-ripple
+      className="flex cursor-pointer items-center gap-3 rounded-2xl bg-white/70 px-3 py-2.5 ring-1 ring-white/60 transition hover:bg-white/90 active:scale-[0.99]"
+    >
       <button
         type="button"
         onClick={onSelect}

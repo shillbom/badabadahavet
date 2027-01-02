@@ -280,7 +280,7 @@ function HistoryRow({
       transition={{ delay: Math.min(index, 8) * 0.03 }}
       className="glass overflow-hidden p-0"
     >
-      <Link href={to} className="flex">
+      <Link href={to} data-ripple className="flex">
         {photoUrl ? (
           <Photo
             src={photoUrl}

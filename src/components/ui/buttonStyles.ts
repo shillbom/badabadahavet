@@ -8,11 +8,16 @@ export type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon" | "icon-sm";
 const PRESS =
   "border border-ink/25 shadow-[0_2px_0_0_rgb(12_47_74/0.22)] active:translate-y-[2px] active:shadow-none disabled:translate-y-0 disabled:shadow-[0_2px_0_0_rgb(12_47_74/0.22)]";
 
+// Solid buttons also get a water ripple from the tap point (`tap-ripple-on`,
+// picked up by fx/TapRipples); ghost buttons are chrome and stay quiet. It's
+// a class rather than a prop so links styled with buttonClasses get it too.
+const RIPPLE = "tap-ripple-on";
+
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: `bg-wave-500 text-white hover:bg-wave-400 ${PRESS}`,
-  secondary: `bg-paper text-ink hover:bg-sand-100 ${PRESS}`,
+  primary: `bg-wave-500 text-white hover:bg-wave-400 ${PRESS} ${RIPPLE}`,
+  secondary: `bg-paper text-ink hover:bg-sand-100 ${PRESS} ${RIPPLE}`,
   ghost: "bg-transparent text-slate-700 hover:bg-slate-100",
-  danger: `bg-buoy-500 text-white hover:bg-buoy-700 ${PRESS}`,
+  danger: `bg-buoy-500 text-white hover:bg-buoy-700 ${PRESS} ${RIPPLE}`,
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
