@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { MAP_THEMES } from "@/lib/mapThemes";
 import { watchPlaceSessions } from "@/lib/data";
 import { pinRingFor } from "@/lib/borders";
+import { useStore } from "@/store/sessions";
 import { cn } from "@/lib/utils";
 import type { SessionDoc } from "@/lib/types";
 import {
@@ -74,6 +75,10 @@ export default function SwimMap({
   fullscreenControl,
 }: SwimMapProps) {
   const [satellite, setSatellite] = useState(false);
+  // The signed-in user's own spots carry their emoji as a little badge on the
+  // drop. Both values are precomputed in the store (myPlaceIds by derive()).
+  const myPlaceIds = useStore((s) => s.myPlaceIds);
+  const myEmoji = useStore((s) => (s.user ? (s.profile?.emoji ?? "🌊") : null));
   const [{ placeId: openPopupPlaceId, sessions: livePopupSessions }, setPopup] =
     useState<PopupState>({ placeId: null, sessions: null });
 
@@ -216,6 +221,7 @@ export default function SwimMap({
                   hasFreshTemp(p) ? p.waterTemp : null,
                   pinRingFor(p.lastSwimBorder),
                   recencyFactor(p.lastSwimAt),
+                  myPlaceIds.has(p.id) ? myEmoji : null,
                 )}
                 markerRefs={markerRefs}
                 mapRef={mapRef}
