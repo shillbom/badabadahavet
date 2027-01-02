@@ -118,7 +118,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ? "flex min-h-0 flex-1 flex-col"
               : hideNav
                 ? "min-h-full shrink-0 pb-4"
-                : "min-h-full shrink-0",
+                : // Clear the fixed nav and its protruding FAB with padding
+                  // inside the scroller (not a spacer below it), so content
+                  // scrolls on under the translucent nav and the water line
+                  // shows at the end instead of a hard cut-off edge.
+                  "min-h-full shrink-0 pb-[calc(max(env(safe-area-inset-bottom),1.5rem)+5rem)] md:pb-28",
           )}
         >
           <Suspense
@@ -132,16 +136,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Suspense>
         </m.div>
       </main>
-
-      {!isMapPage && !hideNav ? (
-        // Keep the scroll viewport above the fixed nav and its protruding FAB.
-        // As a flex row this combines with TopBar's real rendered height,
-        // rather than guessing both chrome heights inside every page.
-        <div
-          aria-hidden
-          className="h-[calc(max(env(safe-area-inset-bottom),1.5rem)+4.5rem)] flex-none md:h-28"
-        />
-      ) : null}
 
       <AnimatePresence>
         {chromeReady && !hideChrome && !isGuest ? (

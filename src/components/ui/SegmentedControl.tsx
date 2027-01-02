@@ -1,10 +1,15 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useId, type ReactNode } from "react";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * The standard two-to-few-way switcher: a slate track with a white active
- * pill. `size="md"` is the full-width page variant (equal-width tabs);
- * `size="sm"` is the compact inline variant used inside sheets.
+ * The one switcher used everywhere: a soft water-tinted track with a white
+ * pill that slides to the active tab. `size="md"` stretches to full width with
+ * equal tabs; `size="sm"` is the inline variant (pass `grow` to make its tabs
+ * equal width too). Both look the same otherwise — on purpose, so every tab
+ * strip in the app reads as the same control.
  */
 export default function SegmentedControl<T extends string>({
   value,
@@ -22,37 +27,44 @@ export default function SegmentedControl<T extends string>({
   grow?: boolean;
   className?: string;
 }) {
+  // Each instance needs its own layoutId, or two controls on one screen
+  // would animate their pills into each other.
+  const pillId = useId();
+  const stretch = size === "md" || grow;
   return (
     <div
       className={cn(
-        size === "md"
-          ? "flex rounded-full bg-sand-100 p-1"
-          : "inline-flex rounded-full bg-sand-100 p-0.5 text-xs font-semibold",
+        "rounded-full bg-wave-100/70 p-1 text-xs font-semibold",
+        size === "md" ? "flex" : "inline-flex",
         className,
       )}
     >
-      {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          data-active={value === o.value}
-          aria-pressed={value === o.value}
-          onClick={() => onChange(o.value)}
-          className={
-            size === "md"
-              ? "pill-tab"
-              : cn(
-                  "flex items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors",
-                  grow && "flex-1 justify-center",
-                  value === o.value
-                    ? "bg-paper text-ink shadow-sm ring-1 ring-ink/15"
-                    : "text-slate-500 hover:text-slate-700",
-                )
-          }
-        >
-          {o.label}
-        </button>
-      ))}
+      {options.map((o) => {
+        const active = value === o.value;
+        return (
+          <button
+            key={o.value}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(o.value)}
+            className={cn(
+              "relative isolate flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 transition-colors",
+              stretch && "flex-1",
+              active ? "text-ink" : "text-slate-500 hover:text-slate-700",
+            )}
+          >
+            {active ? (
+              <m.span
+                layoutId={pillId}
+                aria-hidden
+                className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_1px_3px_rgb(12_47_74/0.14)]"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            ) : null}
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
